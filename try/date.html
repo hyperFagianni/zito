@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Proposta di Appuntamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="petals"></div>
+
+  <div class="page">
+    <div class="card animate-pop">
+      <div class="card-inner">
+
+        <div class="emoji-header animate-float">🗓️🐾</div>
+
+        <h1>Allora… quando sei libera/o?</h1>
+
+        <div class="form-fields">
+
+          <div class="form-group">
+            <label class="field-label">Scegli un giorno ✨</label>
+            <input type="date" class="field-input" id="date-input" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">A che ora? ⏰</label>
+            <select class="field-input field-select" id="time-input">
+              <option value="" disabled selected>Scegli un orario...</option>
+              <option value="morning">Mattina — 10:00 ☀️</option>
+              <option value="late-morning">Tarda mattina — 11:30 🌤️</option>
+              <option value="lunch">Pranzo — 12:30 🍱</option>
+              <option value="afternoon">Pomeriggio — 14:00 🌸</option>
+              <option value="late-afternoon">Tardo pomeriggio — 16:00 🧋</option>
+              <option value="evening">Sera — 18:00 🌇</option>
+              <option value="dinner">Cena — 19:30 🍝</option>
+              <option value="night">Notte — 21:00 🌙</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button class="btn-yes btn-full" onclick="setDate()">fissa la data! 💌</button>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Petals ────────────────────────────────────────────────
+    const petalContainer = document.getElementById('petals');
+    function spawnPetal() {
+      const el = document.createElement('div');
+      el.className = 'sakura-petal';
+      el.textContent = '🌸';
+      el.style.left = (Math.random() * 100) + 'vw';
+      const dur = 10 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay   = (Math.random() * dur * 0.6) + 's';
+      el.style.fontSize = (0.85 + Math.random() * 0.9) + 'rem';
+      petalContainer.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+    for (let i = 0; i < 20; i++) spawnPetal();
+    setInterval(spawnPetal, 700);
+
+    // ── Submit ────────────────────────────────────────────────
+    function setDate() {
+      const date = document.getElementById('date-input').value;
+      const time = document.getElementById('time-input');
+      const timeLabel = time.options[time.selectedIndex]?.text || '';
+
+      if (!date || !time.value) {
+        // Shake the empty fields
+        document.querySelectorAll('.field-input').forEach(el => {
+          if (!el.value) {
+            el.classList.add('field-error');
+            el.addEventListener('animationend', () => el.classList.remove('field-error'), { once: true });
+          }
+        });
+        return;
+      }
+
+      const formatted = new Date(date + 'T00:00:00').toLocaleDateString('it-IT', {
+        weekday: 'long', month: 'long', day: 'numeric'
+      });
+
+      // Salva dati e vai alla pagina food
+      sessionStorage.setItem('dateChoice', formatted);
+      sessionStorage.setItem('timeChoice', timeLabel.split('—')[0].trim());
+      window.location.href = 'food.html';
+    }
+  </script>
+
+</body>
+</html>

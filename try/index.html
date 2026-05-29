@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Proposta di Appuntamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sakura petals -->
+  <div id="petals"></div>
+
+  <!-- ASK SCREEN -->
+  <div class="page" id="page-ask">
+    <div class="card animate-pop">
+      <div class="card-inner">
+
+        <div class="cat-wrap animate-float">
+          <img
+            src="https://media.giphy.com/media/vFKqnCdLPNOKc/giphy.gif"
+            alt="Kawaii cat"
+            class="cat-gif"
+          />
+        </div>
+
+        <h1>🌸 Vuoi uscire con me? 🌸</h1>
+
+        <div class="btn-row">
+          <button class="btn-yes" id="btn-yes" onclick="sayYes()">SÌ 💕</button>
+          <!-- placeholder mantiene lo spazio; il vero btn-no è fixed -->
+          <div class="btn-no-placeholder" id="btn-no-placeholder" aria-hidden="true">no… 🙈</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- NO button: fixed sul viewport, parte accanto al placeholder -->
+  <button class="btn-no" id="btn-no">no… 🙈</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

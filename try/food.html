@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Proposta di Appuntamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="petals"></div>
+
+  <div class="page">
+    <div class="card animate-pop">
+      <div class="card-inner">
+
+        <h1>Cosa ci va? 🍜✨</h1>
+
+        <div class="food-grid">
+
+          <button class="food-btn" onclick="selectFood(this)">
+            <span class="food-emoji">🫓</span>
+            <span class="food-name">Tigelle</span>
+          </button>
+
+          <button class="food-btn" onclick="selectFood(this)">
+            <span class="food-emoji">🍗</span>
+            <span class="food-name">Pollo</span>
+          </button>
+
+          <button class="food-btn" onclick="selectFood(this)">
+            <span class="food-emoji">🐟</span>
+            <span class="food-name">Pesce</span>
+          </button>
+
+          <button class="food-btn" onclick="selectFood(this)">
+            <span class="food-emoji">🥗</span>
+            <span class="food-name">Insaltone</span>
+          </button>
+
+          <button class="food-btn" onclick="selectFood(this)">
+            <span class="food-emoji">🍦</span>
+            <span class="food-name">Gelato</span>
+          </button>
+
+          <button class="food-btn" onclick="selectFood(this)">
+            <span class="food-emoji">🍕</span>
+            <span class="food-name">Pizza</span>
+          </button>
+
+        </div>
+
+        <!-- Shown once a food is selected -->
+        <div class="food-action" id="food-action"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Petals ────────────────────────────────────────────────
+    const petalContainer = document.getElementById('petals');
+    function spawnPetal() {
+      const el = document.createElement('div');
+      el.className = 'sakura-petal';
+      el.textContent = '🌸';
+      el.style.left = (Math.random() * 100) + 'vw';
+      const dur = 10 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay   = (Math.random() * dur * 0.6) + 's';
+      el.style.fontSize = (0.85 + Math.random() * 0.9) + 'rem';
+      petalContainer.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+    for (let i = 0; i < 20; i++) spawnPetal();
+    setInterval(spawnPetal, 700);
+
+    // ── Food selection ────────────────────────────────────────
+    let selectedFood = null;
+
+    function selectFood(btn) {
+      // Deselect previous
+      document.querySelectorAll('.food-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedFood = btn.querySelector('.food-name').textContent;
+
+      sessionStorage.setItem('foodChoice', selectedFood);
+
+      // Show / update the next button
+      const action = document.getElementById('food-action');
+      action.innerHTML = '';
+      const next = document.createElement('button');
+      next.className = 'btn-yes btn-full';
+      next.textContent = `${selectedFood}? perfetto! 🎉`;
+      next.onclick = () => { window.location.href = 'confirm.html'; };
+      action.appendChild(next);
+    }
+  </script>
+
+</body>
+</html>

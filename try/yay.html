@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Proposta di Appuntamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="petals"></div>
+  <div id="confetti-container"></div>
+
+  <div class="page">
+    <div class="card animate-pop">
+      <div class="card-inner">
+
+        <div class="cat-wrap animate-float">
+          <img
+            src="https://media.tenor.com/W-oA2c99rJQAAAAM/spongebob-spongebob-squarepants.gif"
+            alt="Surprised Spongebob"
+            class="cat-gif"
+          />
+        </div>
+
+        <h1 class="h1-yes">ASPETTA HAI DETTO SÌ SUL SERIO?? 😭</h1>
+        <p class="subtitle">Ero così pronto a sentirti dire no 🥹</p>
+
+        <button
+          class="btn-okay animate-bounce"
+          onmouseenter="this.classList.remove('animate-bounce')"
+          onclick="window.location.href='date.html'"
+        >dai dai! →</button>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Petals ────────────────────────────────────────────────
+    const petalContainer = document.getElementById('petals');
+    function spawnPetal() {
+      const el = document.createElement('div');
+      el.className = 'sakura-petal';
+      el.textContent = '🌸';
+      el.style.left = (Math.random() * 100) + 'vw';
+      const dur = 10 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay   = (Math.random() * dur * 0.6) + 's';
+      el.style.fontSize = (0.85 + Math.random() * 0.9) + 'rem';
+      petalContainer.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+    for (let i = 0; i < 20; i++) spawnPetal();
+    setInterval(spawnPetal, 700);
+
+    // ── Confetti burst on load ────────────────────────────────
+    const CONFETTI_COLORS = ['#FFD700','#FF69B4','#FFB7C5','#87CEFA','#E8D5F5','#FFF8F0'];
+
+    function spawnConfetti() {
+      const container = document.getElementById('confetti-container');
+      const cx = window.innerWidth  / 2;
+      const cy = window.innerHeight / 2;
+
+      for (let i = 0; i < 90; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const tx    = (Math.random() - 0.5) * window.innerWidth  * 1.4;
+        const ty    = (Math.random() - 0.5) * window.innerHeight * 1.4;
+        const rot   = Math.round(Math.random() * 720 - 360) + 'deg';
+        const color = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+        const size  = 7 + Math.random() * 8;
+        el.style.cssText = [
+          `left:${cx}px`, `top:${cy}px`,
+          `background:${color}`, `width:${size}px`, `height:${size}px`,
+          `border-radius:${Math.random() > 0.5 ? '50%' : '2px'}`,
+          `--tx:${tx}px`, `--ty:${ty}px`, `--rot:${rot}`,
+          `animation-delay:${Math.random() * 0.25}s`,
+        ].join(';');
+        container.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+    }
+
+    window.addEventListener('load', spawnConfetti);
+  </script>
+
+</body>
+</html>

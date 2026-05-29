@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Proposta di Appuntamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="petals"></div>
+  <div id="hearts"></div>
+
+  <div class="page">
+    <div class="card card-letter animate-pop">
+
+      <!-- Triangle decoration at the top of the card -->
+      <div class="card-triangle"></div>
+
+      <div class="card-inner card-inner-letter">
+
+        <div class="img-circle-wrap animate-float">
+          <img
+            src="https://media.tenor.com/mtiOW6O-k8YAAAAM/shrek-shrek-rizz.gif"
+            alt="Shrek Rizz"
+            class="cat-gif"
+          />
+        </div>
+
+        <div class="letter-body">
+          <h1 class="h1-letter">
+            meno male che non hai detto no. sii pronta, vengo a prenderti 🚗
+          </h1>
+        
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Petals ────────────────────────────────────────────────
+    const petalContainer = document.getElementById('petals');
+    function spawnPetal() {
+      const el = document.createElement('div');
+      el.className = 'sakura-petal';
+      el.textContent = '🌸';
+      el.style.left = (Math.random() * 100) + 'vw';
+      const dur = 10 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay   = (Math.random() * dur * 0.6) + 's';
+      el.style.fontSize = (0.85 + Math.random() * 0.9) + 'rem';
+      petalContainer.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+    for (let i = 0; i < 20; i++) spawnPetal();
+    setInterval(spawnPetal, 700);
+
+    // ── Floating hearts ───────────────────────────────────────
+    const heartsContainer = document.getElementById('hearts');
+    function spawnHeart() {
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.textContent = '💖';
+      el.style.left = (Math.random() * 100) + 'vw';
+      const dur = 5 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay   = (Math.random() * 5) + 's';
+      el.style.fontSize = (0.9 + Math.random() * 1.1) + 'rem';
+      heartsContainer.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+    for (let i = 0; i < 15; i++) spawnHeart();
+    setInterval(spawnHeart, 800);
+  </script>
+
+</body>
+</html>
